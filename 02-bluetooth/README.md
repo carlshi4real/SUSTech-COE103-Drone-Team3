@@ -4,10 +4,15 @@
 
 ## 文件导航
 
-- [PhoneUART.c](PhoneUART.c) 收发串口数据，[PhoneController.c](PhoneController.c) 处理认证与遥测，[ControlMux.c](ControlMux.c) 协调手机和遥控器的控制权。
-- [firmware](firmware/) 保存兼容手机的无线与显示适配文件。集成时替换任务 01 的同名文件，复用其协议模块。需要原厂驱动和独立保管的实机配置。
-- [Android](android/) 包含 Java 源码和清单，构建还需 Android SDK、Vosk、JNA 和语音模型。[iOS](ios/) 包含 Xcode 工程，真机安装需自行签名。两端均未在本次整理中编译。
-- [串口排查记录](串口排查.md) 记录样机从 9600 调至 115200 bit/s 的过程。
+| 文件夹 | 用途 |
+|---|---|
+| [飞控端源码](firmware/) | `PhoneUART` 收发串口数据，`PhoneController` 处理认证与遥测，`ControlMux` 决定手机或遥控器谁能下发指令。`SecureRadio` 和 `LinkDisplay` 是兼容手机的版本。 |
+| [安卓客户端](android/) | `MainActivity.java` 管理蓝牙连接和操作界面，`SecureCodec.java` 编解码，`VoiceInput.java` 处理语音。构建还需 Android SDK、Vosk、JNA 和语音模型。 |
+| [苹果客户端](ios/) | 用 Xcode 打开 DronePhone.xcodeproj。DronePhone.swift 负责界面和蓝牙，Protocol 存放通信协议。真机安装需签名。 |
+| [调试记录](docs/) | [串口排查](docs/串口排查.md) 记录样机从 9600 调至 115200 bit/s 后的认证回传情况。 |
+| [电脑测试](tests/) | `test_mux` 检查控制权切换，`test_uart` 模拟串口异常，`test_controller` 验证认证与遥测回传。 |
+
+手机通过 BLE 连接 CH9141，模块通过串口与 STM32 通信。飞控复用[任务 01](../01-pairing/) 的协议和状态模块。两套 SecureRadio 和 LinkDisplay 只编译一套。实机配置单独保管。
 
 ## 电脑测试
 

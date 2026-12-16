@@ -4,9 +4,15 @@
 
 ## 文件导航
 
-- [SecureLink.c](SecureLink.c) 实现握手、32 字节帧的 AES-CCM 认证加密和序号检查。密钥预先配置，不随控制帧发送。
-- [SecureRadio.c](SecureRadio.c) 对接 nRF24L01。[BootCounter.c](BootCounter.c) 保存启动计数，[LinkStatus.c](LinkStatus.c) 和 [LinkDisplay.c](LinkDisplay.c) 负责状态判断和显示。
-- [vendor](vendor/) 保留 tiny-AES-c 源码、来源及许可。移植需原工程的 STM32、无线和 OLED 驱动，实机 PairConfig.h 单独保管。
+| 文件夹 | 用途 |
+|---|---|
+| [认证与加密](protocol/) | `SecureLink` 负责握手、32 字节数据帧的 AES-CCM 认证加密和序号检查。`BootCounter` 保存启动计数，降低重启后重复使用随机数的风险。 |
+| [无线收发](radio/) | `SecureRadio` 对接 nRF24L01，将收到的遥控帧交给协议模块验证。 |
+| [连接状态与显示](display/) | `LinkStatus` 判断连接是否活跃或超时，`LinkDisplay` 将识别码和状态显示在 OLED 上。 |
+| [第三方加密库](vendor/) | tiny-AES-c 提供 AES 运算。来源及改动见 `SOURCE.json`，许可见 `unlicense.txt`。 |
+| [电脑测试](tests/) | `test_link` 检查认证与重放，`test_boot` 模拟闪存写入，`test_status` 检查连接状态变化。 |
+
+密钥由双方预先配置，不随控制帧发送。编译时将本目录及 protocol、radio、display 加入头文件搜索路径。硬件端还需原厂驱动和单独保管的 PairConfig.h。
 
 ## 电脑测试
 
