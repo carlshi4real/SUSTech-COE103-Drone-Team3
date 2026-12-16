@@ -1,0 +1,15 @@
+{
+  "nodes": 8896,
+  "elements": 17410,
+  "dofs": 26688,
+  "Newton_error": 1.16e-12,
+  "Uin_m_s": 1e-05,
+  "max_speed_4mm_m_s": 1.766470187933392e-05,
+  "max_speed_8mm_m_s": 1.8312382444442316e-05,
+  "peak_change_percent": -3.536844903023333,
+  "flux_per_unit_depth_m2_s": [
+    2.4000000000000003e-06,
+    2.4e-06
+  ],
+  "boundary_flux_difference_percent": -1.764651973446459e-14
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "units": "SI",
+  "name": "3D solid sphere envelope approximation",
+  "parameters": {
+    "L": 1,
+    "h": 0.1,
+    "P": 1000
+  },
+  "geometry": {
+    "dim": 3,
+    "entities": [
+      {
+        "id": "caixa1",
+        "type": "box",
+        "x": -0.12,
+        "y": -0.11,
+        "z": -0.11,
+        "w": 0.24,
+        "d": 0.22,
+        "h": 0.22
+      },
+      {
+        "id": "esf1",
+        "type": "sphere",
+        "cx": 0,
+        "cy": 0,
+        "cz": 0,
+        "r": 0.08,
+        "boolean": "subtract"
+      }
+    ]
+  },
+  "materials": [
+    {
+      "id": "air",
+      "name": "Ar (20 C, 1 atm)",
+      "group": "Fluidos",
+      "E": 100000,
+      "nu": 0,
+      "rho": 1.204,
+      "k": 0.0257,
+      "cp": 1005,
+      "alpha": 0.00343,
+      "mu": 0.0000181,
+      "c_sound": 343,
+      "sigma_e": 1e-15,
+      "epsilon_r": 1.0006,
+      "mu_r": 1,
+      "d_coef": 0.00002,
+      "domains": []
+    }
+  ],
+  "physics": [
+    {
+      "type": "laminar_flow",
+      "bcs": [
+        {
+          "type": "inlet",
+          "faces": [
+            "caixa1.xmin"
+          ],
+          "speed": 0.00001
+        },
+        {
+          "type": "outlet",
+          "faces": [
+            "caixa1.xmax"
+          ],
+          "value": 0
+        }
+      ],
+      "stokes": true
+    }
+  ],
+  "mesh": {
+    "element": "tet4",
+    "size_max": 0.02
+  },
+  "study": {
+    "type": "stationary",
+    "solver": {
+      "method": "auto",
+      "preconditioner": "ic0",
+      "tol": 0.000001
+    },
+    "engine": "multiphysics"
+  },
+  "execution": {
+    "target": "browser"
+  },
+  "results": {
+    "field": "velocity",
+    "colormap": "jet",
+    "plots": [
+      {
+        "type": "streamline",
+        "vector": "velocity",
+        "seed": "auto",
+        "count": 100,
+        "direction": "forward",
+        "color": "magnitude"
+      },
+      {
+        "type": "slice",
+        "axis": "y",
+        "count": 1
+      }
+    ]
+  }
+}
