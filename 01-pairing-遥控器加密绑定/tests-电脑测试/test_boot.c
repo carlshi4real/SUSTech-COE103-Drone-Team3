@@ -5,7 +5,7 @@
 static uint16_t flash[512];
 static int failure,locked=1;
 #define SL_JOURNAL_ADDRESS ((uintptr_t)flash)
-#include "../protocol/BootCounter.c"
+#include "../protocol-认证与加密/BootCounter.c"
 void FLASH_Unlock(void) { assert(locked); locked=0; }
 void FLASH_Lock(void) { assert(!locked); locked=1; }
 FLASH_Status FLASH_ProgramHalfWord(uintptr_t a,uint16_t value)

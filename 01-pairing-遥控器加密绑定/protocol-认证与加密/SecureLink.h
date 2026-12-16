@@ -1,7 +1,7 @@
 #ifndef SECURE_LINK_H
 #define SECURE_LINK_H
 #include <stdint.h>
-#include "vendor/aes.h"
+#include "vendor-第三方加密库/aes.h"
 
 /* Experimental fixed-pair link. Both endpoints need the same unique key.
  * All wire fields are explicitly encoded. Never transmit this structure. */
