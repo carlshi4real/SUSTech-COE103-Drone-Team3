@@ -2,7 +2,16 @@
 
 手机持续接收电量和姿态数据，断开后可重连。
 
-**建议归档**　CH9141 串口设置、手机端代码、连接日志。
+## 文件导航
+
+- [PhoneUART.c](PhoneUART.c) 收发串口数据，[PhoneController.c](PhoneController.c) 处理认证与遥测，[ControlMux.c](ControlMux.c) 协调手机和遥控器的控制权。
+- [firmware](firmware/) 保存兼容手机的无线与显示适配文件。集成时替换任务 01 的同名文件，复用其协议模块。需要原厂驱动和独立保管的实机配置。
+- [Android](android/) 包含 Java 源码和清单，构建还需 Android SDK、Vosk、JNA 和语音模型。[iOS](ios/) 包含 Xcode 工程，真机安装需自行签名。两端均未在本次整理中编译。
+- [串口排查记录](串口排查.md) 记录样机从 9600 调至 115200 bit/s 的过程。
+
+## 电脑测试
+
+从仓库根目录运行 `sh 02-bluetooth/tests/run.sh`。三组测试通过，覆盖控制权切换、串口异常和认证回传。测试替身只供电脑使用，不能作为实机配置。
 
 ## 测试方法
 
