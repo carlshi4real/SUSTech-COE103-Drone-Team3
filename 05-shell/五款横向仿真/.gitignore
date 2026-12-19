@@ -1,0 +1,7 @@
+__pycache__/
+*.npy
+*.raw
+*.npz
+*.bin
+*.log
+flow
