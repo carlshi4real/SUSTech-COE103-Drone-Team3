@@ -1,0 +1,3 @@
+D = D V5，V = D V6。D6.html 可离线查看，data 内是统计结果，原始场可按下述步骤生成。a 为方位角，e 为下倾角。lower45 是方位 0° 下倾 45°。
+计算副本中保留两份 GLB。Python 3 依赖 numpy scipy matplotlib trimesh manifold3d shapely Pillow。图中文字依赖本机中文字体。
+按顺序运行 setupsim.py geometry.py optics.py fem.py robustness.py。气流编译 c++ -std=c++17 -O3 -ffast-math flow.cpp -o flow 后运行 batch.py（已有 raw 将跳过，重新求解需在新副本中移走 raw），再运行 flowstat.py plots.py report6.py。建模参数在 params.py 和 model.py，装配图见 D6/guide.png。
